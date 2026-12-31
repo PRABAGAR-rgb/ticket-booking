@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Book Your Favorite Movie Instantly</title>
+  <meta name="description" content="CineBook — a premium dark cinema ticket booking experience.">
+ 
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/movies.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+
+
+
+<body>
+
+  <!-- ============ TOAST CONTAINER ============ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="brand">
+        <span class="brand__icon"><i class="fa-solid fa-clapperboard"></i></span>
+        <span class="brand__text">Cine<em>Book</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#movies" class="nav-link" data-section="movies">Movies</a>
+        <a href="#booking" class="nav-link" data-section="booking">Book Tickets</a>
+        <a href="#mybookings" class="nav-link" data-section="mybookings">My Bookings</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn nav-burger" id="navBurger" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__glow"></div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow"><i class="fa-solid fa-film"></i> #1 Movie Booking Experience</span>
+          <h1 class="hero__title">Book Your Favorite Movie <span class="accent">Instantly</span></h1>
+          <p class="hero__subtitle">Book tickets online with a beautiful cinema booking experience — real seats,
+            real-time pricing, zero hassle.</p>
+          <div class="hero__ctas">
+            <a href="#movies" class="btn btn--primary"><i class="fa-solid fa-ticket"></i> Book Now</a>
+            <a href="#movies" class="btn btn--ghost"><i class="fa-solid fa-play"></i> View Movies</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat-pill"><i class="fa-solid fa-bolt"></i>
+              <div><strong>Easy Booking</strong><span>Quick &amp; simple steps</span></div>
+            </div>
+            <div class="stat-pill"><i class="fa-solid fa-shield-halved"></i>
+              <div><strong>Best Price</strong><span>Exclusive offers</span></div>
+            </div>
+            <div class="stat-pill"><i class="fa-solid fa-lock"></i>
+              <div><strong>Secure Payment</strong><span>100% safe &amp; secure</span></div>
+            </div>
+            <div class="stat-pill"><i class="fa-solid fa-qrcode"></i>
+              <div><strong>Instant Ticket</strong><span>Get ticket instantly</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true" id="heroVisual">
+          <div class="carousel-container">
+            <div class="carousel" id="carousel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOVIES ============ -->
+    <section class="movies" id="movies">
+      <div class="section__inner">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-star"></i> Now Showing</span>
+            <h2>Pick a movie, any movie</h2>
+          </div>
+        </div>
+
+        <div class="movies__controls">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search by movie, genre or language…"
+              aria-label="Search movies">
+          </div>
+          <div class="filter-row">
+            <select id="filterGenre" aria-label="Filter by genre">
+              <option value="">All Genres</option>
+            </select>
+            <select id="filterLanguage" aria-label="Filter by language">
+              <option value="">All Languages</option>
+            </select>
+            <select id="filterRating" aria-label="Filter by minimum rating">
+              <option value="">Any Rating</option>
+              <option value="9">9.0+</option>
+              <option value="8.5">8.5+</option>
+              <option value="8">8.0+</option>
+              <option value="7">7.0+</option>
+            </select>
+            <select id="sortBy" aria-label="Sort movies">
+              <option value="default">Sort: Featured</option>
+              <option value="alpha">Alphabetical (A–Z)</option>
+              <option value="rating">Highest Rating</option>
+              <option value="price-low">Lowest Price</option>
+              <option value="newest">Newest Release</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="movie-grid" id="movieGrid"></div>
+        <p class="empty-state" id="movieEmptyState" hidden>
+          <i class="fa-regular fa-face-frown"></i> No movies match your search. Try different filters.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING FLOW ============ -->
+    <section class="booking" id="booking">
+      <div class="section__inner">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-ticket"></i> Book Tickets</span>
+            <h2>Complete your booking</h2>
+          </div>
+        </div>
+
+        <!-- Progress Stepper -->
+        <ol class="stepper" id="stepper">
+          <li class="step active" data-step="1"><span class="step__dot"><i class="fa-solid fa-film"></i></span><span
+              class="step__label">Select Movie</span></li>
+          <li class="step" data-step="2"><span class="step__dot"><i class="fa-solid fa-clock"></i></span><span
+              class="step__label">Select Show</span></li>
+          <li class="step" data-step="3"><span class="step__dot"><i class="fa-solid fa-chair"></i></span><span
+              class="step__label">Select Seats</span></li>
+          <li class="step" data-step="4"><span class="step__dot"><i class="fa-solid fa-popcorn"></i></span><span
+              class="step__label">Snacks</span></li>
+          <li class="step" data-step="5"><span class="step__dot"><i class="fa-solid fa-user"></i></span><span
+              class="step__label">Details &amp; Pay</span></li>
+          <li class="step" data-step="6"><span class="step__dot"><i class="fa-solid fa-ticket-simple"></i></span><span
+              class="step__label">Ticket</span></li>
+        </ol>
+
+        <div class="booking__grid">
+          <!-- LEFT: step content -->
+          <div class="booking__main card" id="bookingMain">
+
+            <!-- STEP 1: pick movie prompt -->
+            <div class="booking-step" data-step-panel="1" id="panelNoMovie">
+              <div class="empty-state empty-state--big">
+                <i class="fa-solid fa-clapperboard"></i>
+                <h3>No movie selected yet</h3>
+                <p>Choose a movie from the catalog above to start booking.</p>
+                <a href="#movies" class="btn btn--primary">Browse Movies</a>
+              </div>
+            </div>
+
+            <!-- STEP 1/2: theatre & showtime -->
+            <div class="booking-step" data-step-panel="1-2" id="panelTheatre" hidden>
+              <h3 class="panel-title"><i class="fa-solid fa-location-dot"></i> Theatre &amp; Showtime</h3>
+
+              <label class="field-label" for="theatreSelect">Select Theatre</label>
+              <select id="theatreSelect" class="select-field"></select>
+
+              <label class="field-label">Select Date</label>
+              <div class="date-row" id="dateRow"></div>
+
+              <label class="field-label">Select Show Time</label>
+              <div class="chip-row" id="showtimeRow"></div>
+
+              <div class="step-actions">
+                <span></span>
+                <button class="btn btn--primary" id="toSeatsBtn" disabled>Continue <i
+                    class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 3: seat category + seat map -->
+            <div class="booking-step" data-step-panel="3" id="panelSeats" hidden>
+              <h3 class="panel-title"><i class="fa-solid fa-chair"></i> Select Seat Category &amp; Seats</h3>
+
+              <label class="field-label">Select Seat Category</label>
+              <div class="chip-row" id="categoryRow"></div>
+
+              <div class="seatmap-wrap">
+                <div class="legend">
+                  <span class="legend__item"><i class="dot dot--available"></i> Available</span>
+                  <span class="legend__item"><i class="dot dot--booked"></i> Booked</span>
+                  <span class="legend__item"><i class="dot dot--selected"></i> Selected</span>
+                  <span class="legend__item"><i class="dot dot--blocked"></i> Blocked</span>
+                </div>
+                <div class="screen-curve">SCREEN THIS WAY</div>
+                <div class="seatmap" id="seatMap"></div>
+                <p class="seat-hint">Select up to <strong>8</strong> seats. Click a seat to select/deselect.</p>
+              </div>
+
+              <div class="step-actions">
+                <button class="btn btn--ghost" data-back="1-2">Back</button>
+                <button class="btn btn--primary" id="toFoodBtn" disabled>Continue <i
+                    class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 4: food -->
+            <div class="booking-step" data-step-panel="4" id="panelFood" hidden>
+              <h3 class="panel-title"><i class="fa-solid fa-popcorn"></i> Food &amp; Beverages <span
+                  class="tag-optional">Optional</span></h3>
+              <div class="food-grid" id="foodGrid"></div>
+              <div class="step-actions">
+                <button class="btn btn--ghost" data-back="3">Back</button>
+                <button class="btn btn--primary" id="toDetailsBtn">Continue <i
+                    class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <!-- STEP 5: details + coupon + payment -->
+            <div class="booking-step" data-step-panel="5" id="panelDetails" hidden>
+              <h3 class="panel-title"><i class="fa-solid fa-user"></i> Customer Details</h3>
+              <form id="customerForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="custName">Full Name</label>
+                    <input type="text" id="custName" placeholder="e.g. Aarav Sharma" required>
+                    <span class="field-error" id="err-custName"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="custEmail">Email</label>
+                    <input type="email" id="custEmail" placeholder="you@example.com" required>
+                    <span class="field-error" id="err-custEmail"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="custPhone">Mobile Number</label>
+                    <input type="tel" id="custPhone" placeholder="10-digit mobile number" required>
+                    <span class="field-error" id="err-custPhone"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="custAge">Age</label>
+                    <input type="number" id="custAge" placeholder="e.g. 24" min="1" max="120" required>
+                    <span class="field-error" id="err-custAge"></span>
+                  </div>
+                  <div class="form-field">
+                    <label for="custGender">Gender</label>
+                    <select id="custGender" required>
+                      <option value="">Select</option>
+                      <option>Female</option>
+                      <option>Male</option>
+                      <option>Non-binary</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                    <span class="field-error" id="err-custGender"></span>
+                  </div>
+                </div>
+              </form>
+
+              <h3 class="panel-title panel-title--sm"><i class="fa-solid fa-tag"></i> Apply Coupon</h3>
+              <div class="coupon-row">
+                <input type="text" id="couponInput" placeholder="Enter coupon code">
+                <button class="btn btn--outline" id="applyCouponBtn">Apply</button>
+              </div>
+              <p class="coupon-feedback" id="couponFeedback"></p>
+              <p class="coupon-hint">Try: WELCOME10 · MOVIE50 · STUDENT15 · FIRST100</p>
+
+              <h3 class="panel-title panel-title--sm"><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
+              <div class="payment-row" id="paymentRow"></div>
+
+              <div class="step-actions">
+                <button class="btn btn--ghost" data-back="4">Back</button>
+                <button class="btn btn--primary btn--pay" id="payBtn">
+                  <span class="btn-label"><i class="fa-solid fa-lock"></i> Continue to Pay</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 6: ticket -->
+            <div class="booking-step" data-step-panel="6" id="panelTicket" hidden>
+              <div id="ticketMount"></div>
+              <div class="step-actions step-actions--center">
+                <button class="btn btn--ghost" id="printTicketBtn"><i class="fa-solid fa-print"></i> Download / Print
+                  Ticket</button>
+                <button class="btn btn--primary" id="newBookingBtn"><i class="fa-solid fa-rotate"></i> Book Another
+                  Movie</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: sticky summary -->
+          <aside class="booking__side">
+            <div class="card summary-card" id="summaryCard">
+              <h3 class="panel-title"><i class="fa-solid fa-receipt"></i> Booking Summary</h3>
+              <div id="summaryBody" class="summary-body">
+                <p class="empty-state empty-state--small">Your selections will appear here.</p>
+              </div>
+            </div>
+
+            <div class="promo-stack">
+              <div class="promo-card promo-card--red">
+                <i class="fa-solid fa-percent"></i>
+                <div><strong>Flat 10% Off</strong><span>On all bookings · Code WELCOME10</span></div>
+              </div>
+              <div class="promo-card promo-card--purple">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div><strong>Student Offer</strong><span>Flat 15% Off · Code STUDENT15</span></div>
+              </div>
+              <div class="promo-card promo-card--amber">
+                <i class="fa-solid fa-bucket"></i>
+                <div><strong>Movie Combo</strong><span>Popcorn + Drink from ₹199</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MY BOOKINGS ============ -->
+    <section class="mybookings" id="mybookings">
+      <div class="section__inner">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-clock-rotate-left"></i> Your History</span>
+            <h2>My Bookings</h2>
+          </div>
+        </div>
+        <div class="bookings-list" id="bookingsList"></div>
+        <p class="empty-state" id="bookingsEmptyState">
+          <i class="fa-regular fa-bookmark"></i> No bookings yet. Once you book a ticket, it will show up here.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="section__inner about__inner">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-clapperboard"></i> About CineBook</span>
+          <h2>The big screen, made simple.</h2>
+          <p>CineBook is a front-end concept booking platform built to feel like a real, production-grade cinema app —
+            from live seat maps to instant digital tickets. No backend, no friction: every booking lives right in your
+            browser.</p>
+          <div class="about__grid">
+            <div><i class="fa-solid fa-users"></i><strong>2M+</strong><span>Happy Moviegoers</span></div>
+            <div><i class="fa-solid fa-building"></i><strong>500+</strong><span>Partner Theatres</span></div>
+            <div><i class="fa-solid fa-film"></i><strong>50+</strong><span>Cities Covered</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="section__inner footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="brand"><span class="brand__icon"><i class="fa-solid fa-clapperboard"></i></span><span
+            class="brand__text">Cine<em>Book</em></span></a>
+        <p>Movie Ticket Booking System</p>
+        <p class="footer__copyright">© 2026 CineBook. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#booking">Book Tickets</a>
+        <a href="#mybookings">My Bookings</a>
+        <a href="#about">About Us</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-envelope"></i> support@cinebook.app</p>
+        <p><i class="fa-solid fa-phone"></i> +91 93617 45535</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ TICKET MODAL (view from My Bookings) ============ -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
